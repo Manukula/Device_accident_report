@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Technical Accident Report</title>
+
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+       
+        <main class="card">
+        <header class="report-header" style="text-align:center; margin-bottom:1rem;"></header>
+            <img id="logo" src="logo.png" alt="logo" style="max-width:160px; height:auto; display:block; margin:0 auto;">
+        </header>
+
+      
+                <h1>Technical Accident Report</h1>
+                <p class="lead">Fill in the details below. Fields marked with * are required. You can preview images before submitting.</p>
+
+                <form id="accidentForm" novalidate>
+                    <div class="row">
+                        <div>
+                            <label for="deviceType">Device type *</label>
+                            <input id="deviceType" name="deviceType" type="text" placeholder="e.g. Laptop, Router" required>
+                        </div>
+
+                        <div>
+                            <label for="deviceUser">Device username / owner *</label>
+                            <input id="deviceUser" name="deviceUser" type="text" placeholder="Owner or user name" required>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div>
+                            <label for="serial">Serial number *</label>
+                            <input id="serial" name="serial" type="text" placeholder="Serial number or asset tag" required>
+                        </div>
+                        <div>
+                            <label for="accidentDate">Date of accident *</label>
+                            <input id="accidentDate" name="accidentDate" type="date" required>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="description">Description of the accident *</label>
+                        <textarea id="description" name="description" placeholder="Describe what happened, step-by-step" required></textarea>
+                    </div>
+
+                    <div>
+                        <label for="reportedBy">Reported by *</label>
+                        <input id="reportedBy" name="reportedBy" type="text" placeholder="Name of person who reported" required>
+                    </div>
+
+                    <div>
+                        <label for="reportedTo">Reported to *</label>
+                        <input id="reportedTo" name="reportedTo" type="text" placeholder="Name or department notified" required>
+                    </div>
+
+
+                    <div>
+                        <label class="note">Insert images (optional, up to 8). You can drag & drop files onto the area.</label>
+                        <div id="fileArea" class="file-area" tabindex="0">
+                            <input id="images" name="images" type="file" accept="image/*" multiple aria-describedby="imagesHelp">
+                            <div id="imagesHelp" class="note">PNG, JPG, GIF — max 8 files. Thumbnails will appear below.</div>
+                            <div id="thumbnails" class="thumbs" aria-live="polite"></div>
+                        </div>
+                    </div>
+
+                    <div class="actions">
+                        <button type="submit">Submit report</button>
+                        <button type="button" class="secondary" id="resetBtn">Reset</button>
+                        <div id="status" class="note" role="status" aria-live="polite"></div>
+                    </div>
+                </form>
+            </main>
+
+        <!-- html2pdf from CDN (uses html2canvas + jsPDF internally) -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="script.js"></script>
+    </body>
+</html>
